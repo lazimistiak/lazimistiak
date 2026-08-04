@@ -1,43 +1,58 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Contact Lazim Istiak for business analyst roles, data-driven projects, and academic collaboration.">
-    <title>Contact | Lazim Istiak</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Assets/styles.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="index.html" aria-label="Lazim Istiak, home">LAZIM<span class="brand-mark">.</span>ISTIAK</a>
-        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-        <div class="nav-links" id="primary-navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="contact.html" aria-current="page">Contact</a></div>
-      </nav>
-    </header>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Lazim Istiak for Business Analyst roles, data-driven projects, and academic collaboration.">
+  <meta name="theme-color" content="#070b14">
+  <title>Contact | Lazim Istiak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="Assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a><div class="scroll-progress" aria-hidden="true"></div><div class="cursor-glow" aria-hidden="true"></div>
+  <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="Lazim Istiak, home"><span class="brand-symbol">LI</span><span class="brand-name">LAZIM ISTIAK</span></a><div class="nav-links" id="primary-navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="contact.html" aria-current="page">Contact</a></div><div class="nav-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme"></button><button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></nav></header>
 
-    <main id="main-content">
-      <section class="contact-hero">
-        <div class="wrap reveal">
-          <p class="eyebrow">Contact</p>
-          <h1>Let’s work with data that <span class="display-accent">means something.</span></h1>
-          <p class="lede">Open to Business Analyst roles, data-driven projects, and academic collaborations.</p>
-          <div class="button-row"><a class="button button-primary" href="mailto:lazimistiak@gmail.com">Email Lazim <span aria-hidden="true">→</span></a></div>
-          <div class="availability">Available for new opportunities</div>
-          <div class="contact-options">
-            <article class="contact-option"><p class="tag">EMAIL</p><h2>Start a conversation</h2><p>For roles, projects, or research opportunities, email is the quickest way to reach me.</p><a class="text-link" href="mailto:lazimistiak@gmail.com">lazimistiak@gmail.com →</a></article>
-            <article class="contact-option"><p class="tag">CODE</p><h2>Explore my GitHub</h2><p>See the work and repositories I share publicly.</p><a class="text-link" href="https://github.com/lazimistiak/lazimistiak.github.io" target="_blank" rel="noopener">Open GitHub ↗</a></article>
-            <article class="contact-option"><p class="tag">LOCATION</p><h2>Based in Dhaka</h2><p>Working from Bangladesh and open to remote, hybrid, and local opportunities.</p><a class="text-link" href="https://sites.google.com/view/lazimistiak/home" target="_blank" rel="noopener">View original portfolio ↗</a></article>
+  <main id="main-content">
+    <section class="page-hero">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="wrap page-hero-grid">
+        <div class="reveal"><p class="eyebrow">Contact</p><h1>Let’s work with data that <span class="gradient-text">means something.</span></h1><p class="lede">Open to Business Analyst roles, data-driven projects, academic collaboration, and opportunities where structured thinking can improve decisions.</p><div class="availability-pill"><i></i>Available for new opportunities</div></div>
+        <div class="profile-orbit reveal" data-delay="1" aria-label="Animated contact visual"><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="profile-core">@</div><span class="orbit-label one">Dhaka</span><span class="orbit-label two">Remote</span><span class="orbit-label three">Open</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-layout">
+        <div>
+          <div class="section-heading reveal" style="display:block; margin-bottom:32px;"><p class="eyebrow">Direct channels</p><h2>Start the conversation.</h2><p>Email is the fastest way to reach me. You can also explore my public GitHub portfolio and original Google Sites page.</p></div>
+          <div class="contact-stack">
+            <a class="contact-card tilt-card reveal" href="mailto:lazimistiak@gmail.com"><span class="contact-label">Email</span><strong>lazimistiak@gmail.com</strong><p>Roles, projects, research, and professional inquiries.</p></a>
+            <a class="contact-card tilt-card reveal" data-delay="1" href="https://github.com/lazimistiak" target="_blank" rel="noopener"><span class="contact-label">GitHub</span><strong>github.com/lazimistiak ↗</strong><p>Public code, portfolio source, and future project repositories.</p></a>
+            <a class="contact-card tilt-card reveal" data-delay="2" href="https://sites.google.com/view/lazimistiak/home" target="_blank" rel="noopener"><span class="contact-label">Original portfolio</span><strong>Google Sites ↗</strong><p>The earlier public portfolio that informed this redesign.</p></a>
+            <div class="contact-card reveal"><span class="contact-label">Location</span><strong>Dhaka, Bangladesh</strong><p>Open to remote, hybrid, and local opportunities.</p></div>
           </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer"><div class="wrap footer-content"><span>© 2026 Lazim Istiak · Built with data, not templates.</span><a href="index.html">Back to home ↑</a></div></footer>
-    <script src="Assets/site.js"></script>
-  </body>
+        <form class="contact-form reveal" data-delay="1" data-mail-form>
+          <p class="mono-label">Compose an email</p><h2 style="font-size:clamp(2rem,4vw,3rem);">Tell me what you’re working on.</h2><p>This form opens your default email application with the message prepared.</p>
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Name"></div>
+            <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" placeholder="Business Analyst opportunity"></div>
+            <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Share the role, project, research idea, or collaboration details."></textarea></div>
+          </div>
+          <div class="button-row"><button class="button button-primary magnetic" type="submit">Prepare email <span class="arrow">→</span></button></div>
+          <p class="form-note" data-form-status aria-live="polite">No information is stored or sent by this website.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>© 2026 Lazim Istiak · Based in Dhaka, connected globally.</span><div class="footer-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="experience.html">Experience</a></div></div></footer>
+  <script src="Assets/site.js"></script>
+</body>
 </html>
