@@ -34,6 +34,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="/Assets/styles.css" rel="stylesheet"/>
+<link as="image" href="/Assets/lazim-istiak-profile-480.webp" imagesizes="(max-width: 620px) 160px, 240px" imagesrcset="/Assets/lazim-istiak-profile-480.webp 480w, /Assets/lazim-istiak-profile-900.webp 900w" rel="preload" type="image/webp"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,6 +55,7 @@
       "@id": "https://lazimistiak.github.io/#person",
       "name": "Lazim Istiak",
       "url": "https://lazimistiak.github.io/",
+      "image": "https://lazimistiak.github.io/Assets/lazim-istiak-profile-900.webp",
       "email": "mailto:lazimistiak@gmail.com",
       "jobTitle": "Business Analyst",
       "description": "Business Analytics graduate, teaching assistant, and published researcher based in Dhaka, Bangladesh.",
@@ -142,7 +144,14 @@
 <a class="button button-secondary magnetic" href="/contact.html">Start a conversation</a>
 </div>
 </div>
-<div aria-label="Animated analytics dashboard visual" class="hero-visual">
+<div aria-label="Professional portrait and animated analytics dashboard" class="hero-visual has-profile-photo">
+<div class="profile-portrait-card tilt-card">
+<picture>
+<source sizes="(max-width: 620px) 160px, 240px" srcset="/Assets/lazim-istiak-profile-480.webp 480w, /Assets/lazim-istiak-profile-900.webp 900w" type="image/webp"/>
+<img alt="Professional portrait of Lazim Istiak" decoding="async" fetchpriority="high" height="900" src="/Assets/lazim-istiak-profile.jpg" width="900"/>
+</picture>
+<div class="portrait-meta"><span>Lazim Istiak</span><small>Business Analyst · Researcher</small></div>
+</div>
 <div class="data-console tilt-card">
 <div class="console-top">
 <div class="console-dots"><i></i><i></i><i></i></div>
