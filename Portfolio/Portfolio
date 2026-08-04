@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazim Istiak — Business Analyst & Teaching Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14142B;
+  --panel:#1E1E3F;
+  --paper:#F4F1EC;
+  --coral:#FF6B4A;
+  --gold:#FFC145;
+  --teal:#2EC4B6;
+  --violet:#8C7AE6;
+  --muted:#A8A6C8;
+  --line: rgba(244,241,236,0.14);
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--font-body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--coral);color:var(--ink);}
+a{color:inherit;text-decoration:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+/* ---------- layout shells ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+section{padding:120px 0;position:relative;}
+@media (max-width:720px){ section{padding:72px 0;} .wrap{padding:0 20px;} }
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:20px;
+}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(10px);
+  background:rgba(20,20,43,0.72);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+.logo{font-family:var(--font-mono);font-weight:500;font-size:15px;letter-spacing:0.02em;}
+.logo span{color:var(--coral);}
+.navlinks{display:flex;gap:36px;font-size:14px;color:var(--muted);}
+.navlinks a{transition:color .2s;}
+.navlinks a:hover{color:var(--paper);}
+@media (max-width:720px){.navlinks{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:180px;padding-bottom:100px;}
+.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin-bottom:24px;}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--coral),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:36px;}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:0.03em;
+  padding:14px 26px;border-radius:2px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn-primary{background:var(--coral);color:var(--ink);font-weight:500;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,74,0.35);}
+.btn-ghost{border:1px solid var(--line);color:var(--paper);}
+.btn-ghost:hover{border-color:var(--paper);}
+
+/* signature: live dashboard bars */
+.dash{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:28px;
+}
+.dash-head{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-bottom:22px;text-transform:uppercase;letter-spacing:.08em;}
+.dash-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.bar-row{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.bar-label{font-family:var(--font-mono);font-size:12px;color:var(--muted);width:118px;flex-shrink:0;}
+.bar-track{flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:6px;width:0;animation:grow 1.4s cubic-bezier(.16,1,.3,1) forwards;}
+.bar-val{font-family:var(--font-mono);font-size:12px;color:var(--paper);width:44px;text-align:right;}
+@keyframes grow{to{width:var(--w);}}
+.b1{background:linear-gradient(90deg,var(--coral),var(--gold));}
+.b2{background:linear-gradient(90deg,var(--teal),var(--violet));}
+.b3{background:linear-gradient(90deg,var(--violet),var(--coral));}
+.b4{background:linear-gradient(90deg,var(--gold),var(--teal));}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:60px;}
+@media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+.about h2{font-size:36px;margin-bottom:24px;}
+.about p{color:var(--muted);font-size:16px;margin-bottom:16px;max-width:560px;}
+.stat-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px;}
+.stat{border-left:2px solid var(--coral);padding-left:16px;}
+.stat b{display:block;font-family:var(--font-display);font-size:28px;}
+.stat span{font-size:13px;color:var(--muted);}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px;border-radius:8px;overflow:hidden;}
+@media (max-width:700px){.skill-grid{grid-template-columns:1fr;}}
+.skill-card{background:var(--panel);padding:32px;transition:background .25s;}
+.skill-card:hover{background:#26264d;}
+.skill-card .tag{font-family:var(--font-mono);font-size:11px;color:var(--teal);letter-spacing:.08em;margin-bottom:12px;}
+.skill-card h3{font-size:19px;margin-bottom:10px;}
+.skill-card p{color:var(--muted);font-size:14px;}
+
+/* ---------- projects ---------- */
+.case{
+  border:1px solid var(--line);border-radius:10px;padding:40px;margin-bottom:24px;
+  display:grid;grid-template-columns:80px 1fr auto;gap:28px;align-items:start;
+  transition:border-color .25s, transform .25s;
+}
+.case:hover{border-color:var(--coral);transform:translateX(4px);}
+@media (max-width:760px){.case{grid-template-columns:1fr;}}
+.case-num{font-family:var(--font-mono);font-size:14px;color:var(--gold);}
+.case h3{font-size:24px;margin-bottom:10px;}
+.case p{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:560px;}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{font-family:var(--font-mono);font-size:11px;padding:5px 10px;border:1px solid var(--line);border-radius:20px;color:var(--muted);}
+.case-link{font-family:var(--font-mono);font-size:13px;color:var(--coral);white-space:nowrap;align-self:center;}
+
+/* ---------- experience ---------- */
+.tl{border-left:1px solid var(--line);margin-left:8px;padding-left:32px;}
+.tl-item{position:relative;padding-bottom:44px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:'';position:absolute;left:-38px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,0.15);}
+.tl-date{font-family:var(--font-mono);font-size:12px;color:var(--gold);margin-bottom:6px;}
+.tl-item h3{font-size:19px;margin-bottom:6px;}
+.tl-item p{color:var(--muted);font-size:14px;max-width:560px;}
+
+/* ---------- contact ---------- */
+.contact{text-align:center;}
+.contact h2{font-size:clamp(32px,5vw,52px);margin-bottom:20px;}
+.contact p{color:var(--muted);margin-bottom:40px;font-size:17px;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---------- scroll-reveal animation ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.reveal-stagger.is-visible{transition-delay:var(--delay,0s);}
+
+/* subtle float for hero dashboard */
+.dash{animation:floaty 6s ease-in-out infinite, dashIn .8s ease-out;}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes dashIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* nav underline animation */
+.navlinks a{position:relative;}
+.navlinks a::after{
+  content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--coral);
+  transition:width .25s ease;
+}
+.navlinks a:hover::after{width:100%;}
+
+/* case + skill card hover lift already present; add icon pulse to dash-dot already present */
+
+/* subtle gradient shimmer on hero em text */
+.hero h1 em{background-size:200% auto;animation:shimmer 5s linear infinite;}
+@keyframes shimmer{0%{background-position:0% center;}100%{background-position:200% center;}}
+
+/* hero load-in sequence */
+.hero-grid > div:first-child > *{
+  opacity:0;
+  animation:heroUp .7s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-grid > div:first-child > *:nth-child(1){animation-delay:.05s;}
+.hero-grid > div:first-child > *:nth-child(2){animation-delay:.15s;}
+.hero-grid > div:first-child > *:nth-child(3){animation-delay:.28s;}
+.hero-grid > div:first-child > *:nth-child(4){animation-delay:.4s;}
+@keyframes heroUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* livelier skill card hover */
+.skill-card{transform:translateY(0);transition:background .25s, transform .25s, box-shadow .25s;}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.28);}
+.skill-card .tag{transition:color .25s, letter-spacing .25s;}
+.skill-card:hover .tag{color:var(--coral);letter-spacing:.12em;}
+
+@media (prefers-reduced-motion: reduce){
+  .hero-grid > div:first-child > *{animation:none;opacity:1;}
+  .skill-card{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">LAZIM<span>.</span>ISTIAK</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Business Analyst · Dhaka, BD</div>
+      <h1>Turning raw data into <em>decisions</em> people can act on.</h1>
+      <p class="lede">I'm Lazim Istiak — a final-year BBA student in Business Analytics at UIU (CGPA 3.96/4.00), a Teaching Assistant at the School of Business & Economics, and a published researcher across AI, IoT, and digital marketing. Discipline &gt; Motivation.</p>
+      <div class="cta-row">
+        <a href="#work" class="btn btn-primary">View Case Studies →</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="dash">
+      <div class="dash-head"><span><span class="dash-dot"></span>profile.R</span><span>CGPA 3.96/4.00</span></div>
+      <div class="bar-row"><span class="bar-label">Python / R</span><div class="bar-track"><div class="bar-fill b1" style="--w:92%"></div></div><span class="bar-val">92%</span></div>
+      <div class="bar-row"><span class="bar-label">SQL</span><div class="bar-track"><div class="bar-fill b2" style="--w:88%"></div></div><span class="bar-val">88%</span></div>
+      <div class="bar-row"><span class="bar-label">Power BI / Tableau</span><div class="bar-track"><div class="bar-fill b3" style="--w:85%"></div></div><span class="bar-val">85%</span></div>
+      <div class="bar-row"><span class="bar-label">SPSS / Excel</span><div class="bar-track"><div class="bar-fill b4" style="--w:90%"></div></div><span class="bar-val">90%</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2>From branding to business analytics</h2>
+    </div>
+    <div class="about">
+      <p>I'm a final-year BBA student majoring in Business Analytics at United International University, Dhaka, graduating with a CGPA of 3.96/4.00 and ten consecutive academic scholarships along the way. Currently I serve as a Teaching Assistant at the School of Business & Economics, supporting Advanced Analytics, Business Analytics, and Computer Applications — while contributing to ACBSP accreditation through assessment data, reporting, and documentation.</p>
+      <p>Alongside coursework and teaching, I've co-authored three published research papers spanning Green IoT, AI in digital marketing, and AI-powered virtual assistants. My guiding principle: discipline beats motivation, every time.</p>
+      <div class="stat-list">
+        <div class="stat"><b>3.96</b><span>CGPA out of 4.00, BBA in Business Analytics</span></div>
+        <div class="stat"><b>10x</b><span>Consecutive academic scholarships</span></div>
+        <div class="stat"><b>3</b><span>Published research papers (2025)</span></div>
+        <div class="stat"><b>2x</b><span>Teaching Assistant appointments at UIU</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Toolkit</div>
+    <h2 style="font-size:36px;">What I bring to the table</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="tag">PROGRAMMING</div>
+        <h3>Python & R</h3>
+        <p>Statistical analysis and data-driven modeling for business problems, from data cleaning to insight.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">DATABASES</div>
+        <h3>SQL & MS Access</h3>
+        <p>Querying, structuring, and managing relational data for reporting and analysis.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">VISUALIZATION</div>
+        <h3>Power BI & Tableau</h3>
+        <p>Turning complex datasets into dashboards and visuals that support decision-making.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">STATISTICS</div>
+        <h3>SPSS</h3>
+        <p>Structural equation modeling, hypothesis testing, and survey-based research analysis.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">PRODUCTIVITY</div>
+        <h3>Microsoft Office Suite</h3>
+        <p>Excel, Word, and PowerPoint fluency for reporting, documentation, and presentations.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">AI MOTION</div>
+        <h3>Pixverse AI</h3>
+        <p>Generating animated visuals and motion content from prompts and images for presentations and brand storytelling.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">DESIGN</div>
+        <h3>Figma</h3>
+        <p>Wireframing dashboards and presentation layouts before building them out in code or BI tools.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">RESEARCH</div>
+        <h3>Academic Writing</h3>
+        <p>Co-authored peer-reviewed papers across AI, IoT, and digital marketing domains.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Publications</div>
+    <h2 style="font-size:36px;margin-bottom:36px;">Published research</h2>
+
+    <div class="case">
+      <div class="case-num">01</div>
+      <div>
+        <h3>Enhancing Sustainability through Green IoT</h3>
+        <p>An empirical analysis of energy efficiency realization in smart cities, surveying 126 respondents and applying structural equation modeling to examine how Green IoT drives sustainable urban development. Electronic Journal of Business and Management, 10(4), 2025.</p>
+        <div class="chip-row">
+          <span class="chip">Green IoT</span>
+          <span class="chip">SEM</span>
+          <span class="chip">Smart Cities</span>
+        </div>
+      </div>
+      <a class="case-link" href="https://doi.org/10.65136/ejbm.v10i4.25" target="_blank" rel="noopener">Read paper →</a>
+    </div>
+
+    <div class="case">
+      <div class="case-num">02</div>
+      <div>
+        <h3>How AI, ML & Social Media Data Impact Digital Marketing</h3>
+        <p>Investigates AI as a mediating force in digital marketing — predictive analytics, targeted advertising, and social media mining — based on a survey of marketing professionals. Electronic Journal of Business and Management, 10(3), 2025.</p>
+        <div class="chip-row">
+          <span class="chip">AI / ML</span>
+          <span class="chip">Digital Marketing</span>
+          <span class="chip">Consumer Behavior</span>
+        </div>
+      </div>
+      <a class="case-link" href="https://doi.org/10.65136/ejbm.v10i3.16" target="_blank" rel="noopener">Read paper →</a>
+    </div>
+
+    <div class="case">
+      <div class="case-num">03</div>
+      <div>
+        <h3>AI-Powered Virtual Assistants & Brand Loyalty</h3>
+        <p>Evaluates how AI-driven virtual assistants shape consumer decision-making, with brand loyalty modeled as a mediating variable through mixed-method analysis. Electronic Journal of Business and Management, 10(3), 2025.</p>
+        <div class="chip-row">
+          <span class="chip">AI</span>
+          <span class="chip">Brand Loyalty</span>
+          <span class="chip">Mediation Modeling</span>
+        </div>
+      </div>
+      <a class="case-link" href="https://doi.org/10.65136/ejbm.v10i3.22" target="_blank" rel="noopener">Read paper →</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 style="font-size:36px;margin-bottom:36px;">Where I've worked</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">JUNE 2026 — PRESENT</div>
+        <h3>Teaching Assistant · School of Business & Economics, UIU</h3>
+        <p>Supporting ACBSP accreditation documentation and assurance of learning (AoL) processes; collecting and analyzing academic assessment data; preparing compliance records; assisting faculty with grading and instructional materials; advising students during counseling hours.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">NOVEMBER 2024 — FEBRUARY 2025</div>
+        <h3>Undergraduate Teaching Assistant · School of Business & Economics, UIU</h3>
+        <p>Assisted faculty in delivering Advanced Analytics, Business Analytics, and Computer Applications through lectures, tutorials, and lab sessions; prepared instructional materials and evaluated assignments and quizzes.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">FEBRUARY 2022 — MARCH 2026</div>
+        <h3>BBA, Business Analytics · United International University</h3>
+        <p>CGPA 3.96/4.00. Built a foundation in business management, data analytics, statistics, finance, marketing, and information systems, backed by an internship in Customer Service Management at United Healthcare Services Limited.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">JUNE 2017 — JANUARY 2020</div>
+        <h3>Higher Secondary Certificate · Dhaka Residential Model School & College</h3>
+        <p>Business Studies group. GPA 5.00 (highest grade).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="eyebrow">Certifications & Achievements</div>
+    <h2 style="font-size:36px;margin-bottom:36px;">Recognition along the way</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="tag">SCHOLARSHIP</div>
+        <h3>UIU 100% Academic Scholarship</h3>
+        <p>Awarded for Spring 2025 in recognition of outstanding performance — the 10th consecutive scholarship.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">COMPETITION</div>
+        <h3>WatchOut 5.0 — 2nd Runner-Up</h3>
+        <p>Demonstrated analytical, problem-solving, and presentation skills in a competitive case environment.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">ENTREPRENEURSHIP</div>
+        <h3>Launchpad by UIHP@UIU</h3>
+        <p>Gained exposure to entrepreneurial skills, startup ideas, and innovation-driven learning.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">COMPETITION</div>
+        <h3>Accounting Clash Participant</h3>
+        <p>Sharpened practical accounting knowledge and problem-solving in a competitive setting.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">LEADERSHIP</div>
+        <h3>SoBE Fest 2025 Organizer</h3>
+        <p>Coordinated events and logistics for UIU SoBE Fest, Spring 2025.</p>
+      </div>
+      <div class="skill-card">
+        <div class="tag">LEADERSHIP</div>
+        <h3>Skill Showdown Organizer</h3>
+        <p>Recognized for organizing and executing the Skill Showdown program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Contact</div>
+    <h2>Let's work with data<br>that means something.</h2>
+    <p>Open to Business Analyst roles, data-driven projects, and academic collaborations.</p>
+    <div class="contact-links">
+      <a href="mailto:lazimistiak@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://github.com/lazimistiak/lazimistiak.github.io" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      <a href="https://sites.google.com/view/lazimistiak/home" target="_blank" rel="noopener" class="btn btn-ghost">Original Site</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Lazim Istiak · Built with data, not templates.</footer>
+
+<script>
+// Tag elements for scroll-reveal animation
+document.querySelectorAll('.case, .skill-card, .tl-item, .stat, .contact-links').forEach((el, i) => {
+  el.classList.add('reveal', 'reveal-stagger');
+  el.style.setProperty('--delay', (i % 6) * 0.08 + 's');
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
