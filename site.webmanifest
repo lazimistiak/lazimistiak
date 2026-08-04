@@ -1,0 +1,19 @@
+{
+  "name": "Lazim Istiak Portfolio",
+  "short_name": "Lazim Istiak",
+  "description": "Business analytics and research portfolio of Lazim Istiak.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/Assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
